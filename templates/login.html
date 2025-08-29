@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUFITS RECOMMENDATION SYSTEM</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Font Awesome CDN link for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div class="title"><span>Login Form</span></div>
+    <!-- form -->
+    <form action="/login"  method="post" id="login-form">
+      <div class="row">
+        <i class="fas fa-user"></i>
+        <input type="text" id="username" name="username" placeholder="username" required />
+      </div>
+      <div class="row">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" name="password" placeholder="password" required />
+      </div>
+     
+      <div class="signup-link">Not a member? <a href="#" id="signup-link">Signup now</a></div>
+      
+      <div class="row button">
+        <input type="submit" value="Login" />
+      </div>
+      <!-- <div class="signup-link">Not a member? <a href="#">Signup now</a></div> -->
+    </form>
+    <p id="error-message" style="color: red;"></p>
+    <!-- end form -->
+    <!-- {% if alert %}
+    <script>
+        alert("{{ alert }}");
+    </script>
+    {% endif %} -->
+  </div>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async function (event) {
+      event.preventDefault(); // Ngăn form gửi dữ liệu theo cách thông thường
+  
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      try {
+          const response = await fetch("http://127.0.0.1:8000/login", {
+              method: "POST",
+              headers: {
+                  "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: new URLSearchParams({
+                  username: username,
+                  password: password,
+              }),
+          });
+  
+          if (!response.ok) {
+              const errorData = await response.json();
+              // document.getElementById("error-message").textContent = errorData.detail;
+              alert("Error: " + errorData.detail) 
+              return;
+          }
+          const temp = JSON.parse(localStorage.getItem("user_data"))
+          if (temp) {
+          localStorage.removeItem("user_data")
+           }
+           
+          const userData = await response.json();
+          console.log("User data:", userData);
+  
+          // Lưu thông tin vào localStorage
+          
+          
+          localStorage.setItem("user_data", JSON.stringify(userData));
+  
+          // Chuyển hướng đến trang index
+          window.location.href = "/";
+      } catch (error) {
+          console.error("Đã xảy ra lỗi:", error);
+      } 
+
+  }); 
+  </script>
+  <script>
+    document.getElementById("signup-link").addEventListener("click", async function (event) {
+      event.preventDefault(); // Ngăn chặn hành vi mặc định của link
+  
+      try {
+        // Gửi yêu cầu tới API /signup
+        const response = await fetch("http://127.0.0.1:8000/signup", {
+          method: "GET",
+          headers: {
+            "Content-Type": "text/html",
+          },
+        });
+  
+        if (!response.ok) {
+          alert("Failed to load the signup page.");
+          return;
+        }
+        window.location.href = "/signup";
+      } catch (error) {
+        console.error("Error loading signup page:", error);
+      }
+    });
+  </script>
+</body>
+</html>

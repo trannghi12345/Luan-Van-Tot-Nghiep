@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product details</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/static/templatemo-style.css">
+<!--
+    
+TemplateMo 556 Catalog-Z
+
+https://templatemo.com/tm-556-catalog-z
+
+-->
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="loader-wrapper">
+        <div id="loader"></div>
+
+        <div class="loader-section section-left"></div>
+        <div class="loader-section section-right"></div>
+
+    </div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-film mr-2"></i>
+                <span id="welcome-message"></span>
+                <!-- THI HIEN LEN LUON "HELLO + TEN THAT CUA NGUOI DUNG  -->
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-2" href="#" id="login-link">Log out</a>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tm-hero d-flex justify-content-center align-items-center" data-parallax="scroll" data-image-src="/static/img/hero.jpg">
+        <form class="d-flex tm-search-form" id="search-form">
+            <input class="form-control tm-search-input" type="search" placeholder="Search" aria-label="Search" id="input-search">
+            <button class="btn btn-outline-success tm-search-btn" type="submit" id="button-search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="container-fluid tm-container-content tm-mt-60">
+        <div class="row mb-4">
+            <h2 class="col-12 tm-text-primary">How much do you like this product?</h2>
+        </div>
+        <div class="row tm-mb-90">            
+            <div class="col-xl-4 col-lg-5 col-md-6 col-sm-12">
+                <img alt="Image" class="img-fluid" id="product-image" style="width: 100%; height: auto; object-fit: contain;">
+            </div>
+            <div class="col-xl-8 col-lg-7 col-md-6 col-sm-12">
+                <div class="tm-bg-gray tm-video-details">
+                    <p class="mb-4">
+                       <h2 id="product-name"></h2>
+                    </p>
+                    <div class="mb-3">
+                        <span>
+                            <span style="font-weight: bold; margin-right: 5px;">Price:</span>
+                            <span id = "product-price" class ="product_price" style="font-size: 21px;  margin-right: 10px;"></span>
+                        </span>
+                    </div> 
+                    <div class="mb-3 d-flex flex-wrap">
+                        <span style="display: flex; align-items: center;">
+                            <span style="font-weight: bold; margin-right: 5px;">Average Rating:</span>
+                            <span style="font-size: 21px;  margin-right: 10px;" id = "product-rating"></span>
+                            <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 21px; height: auto;">
+                        </span>
+                    </div>
+                    <h3 class="mb-4 tm-text-primary">Provide your rating below: </h3>  
+                    <div>   
+                        <span class = "container-star">
+                            <img src="/static/img/white_star.png" alt="Image" class="img-fluid to-rate" style="max-width: 40px; height: auto; margin-right: 5px;">
+                            <img src="/static/img/white_star.png" alt="Image" class="img-fluid to-rate" style="max-width: 40px; height: auto; margin-right: 5px;">
+                            <img src="/static/img/white_star.png" alt="Image" class="img-fluid to-rate" style="max-width: 40px; height: auto; margin-right: 5px;">
+                            <img src="/static/img/white_star.png" alt="Image" class="img-fluid to-rate" style="max-width: 40px; height: auto; margin-right: 5px;">
+                            <img src="/static/img/white_star.png" alt="Image" class="img-fluid to-rate to-rate-fin" style="max-width: 40px; height: auto;">
+                        </span>
+                        <input type="hidden" name="rating" id="ratingInput" value="0">
+                        <span>
+                            <button class="btn btn-primary tm-btn-next" type="submit" id="rating-form">
+                                <i class="fas fa-paper-plane"  style="font-size: 30px;"></i>
+                            </button>
+                        </span>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <h2 class="col-12 tm-text-primary">
+                Ratings from other users 
+            </h2>
+        </div>
+        <div class="row mb-3 tm-gallery">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12 mb-5">
+                <span style="display: flex; align-items: center;">
+                    <i class="fas fa-user-circle" style="font-size: 50px; margin-right: 10px;"></i>
+                    <h2>NGUYEN VAN A</h2>
+                </span>
+                <div>
+                    <span style="display: flex; align-items: center;">
+                        <span style="margin-right: 5px; font-size: 30px; font-weight: bold;">5.0</span>
+                        <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 40px; height: auto; margin-right: 5px;">
+                        <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 40px; height: auto; margin-right: 5px;">
+                        <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 40px; height: auto; margin-right: 5px;">
+                        <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 40px; height: auto; margin-right: 5px;">
+                        <img src="/static/img/yellow_star.png" alt="Image" class="img-fluid" style="max-width: 40px; height: auto;">
+                    </span>
+                </div>
+            </div>      
+        </div> <!-- row -->
+    </div> <!-- container-fluid, tm-container-content -->
+
+    <footer class="tm-bg-gray pt-5 pb-3 tm-text-gray tm-footer">
+        <div class="container-fluid tm-container-small">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
+                    <h3 class="tm-text-primary mb-4 tm-footer-title">Our Links</h3>
+                    <ul class="tm-footer-links pl-0">
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Our Company</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
+                    <ul class="tm-social-links d-flex justify-content-end pl-0 mb-5">
+                        <li class="mb-2"><a href="https://facebook.com"><i class="fab fa-facebook"></i></a></li>
+                        <li class="mb-2"><a href="https://twitter.com"><i class="fab fa-twitter"></i></a></li>
+                        <li class="mb-2"><a href="https://instagram.com"><i class="fab fa-instagram"></i></a></li>
+                        <li class="mb-2"><a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a></li>
+                    </ul>
+                    <a href="#" class="tm-text-gray text-right d-block mb-2">Terms of Use</a>
+                    <a href="#" class="tm-text-gray text-right d-block">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="/static/js/plugins.js"></script>
+    <script>
+        $(window).on("load", function() {
+            $('body').addClass('loaded');
+        });
+    </script>
+    
+  
+    <script>
+        document.getElementById("login-link").addEventListener("click", async function (event) {
+          event.preventDefault(); // Ngăn chặn hành vi mặc định của link
+      
+          try {
+            // Gửi yêu cầu tới API /signup
+            const response = await fetch("http://127.0.0.1:8000/login", {
+              method: "GET",
+              headers: {
+                "Content-Type": "text/html",
+              },
+            });
+      
+            if (!response.ok) {
+              alert("Failed to load the login page.");
+              return;
+            }
+            window.location.href = "/login";
+          } catch (error) {
+            console.error("Error loading login page:", error);
+          }
+        });
+      </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Lấy thông tin sản phẩm từ localStorage
+            const productDetail = JSON.parse(localStorage.getItem("product_detail"));
+        
+            if (productDetail) {
+                // Hiển thị thông tin sản phẩm trên trang
+                document.getElementById("product-name").textContent = productDetail.name;
+                document.getElementById("product-rating").textContent = productDetail.rating;
+                document.getElementById("product-price").textContent = `$${productDetail.price}`;
+                // Hiển thị ảnh sản phẩm
+                document.getElementById("product-image").src = productDetail.image;
+                //document.getElementById("product-image").alt = productDetail.name;
+
+                //starts
+                const starts  = document.querySelectorAll(".to-rate");
+                const currentRating = productDetail.current_user_rate;
+                console.log(currentRating)
+                for (const start of starts) {
+                    for (let j = 0; j < currentRating; j++) {
+                        starts[j].src = "/static/img/yellow_star.png";  // Đổi sao sang màu vàng
+                      }
+              
+                      for (let j = currentRating; j < 5; j++) {
+                        starts[j].src = "/static/img/white_star.png";  // Đổi sao còn lại sang màu trắng
+                    }
+
+                }
+                // hien thi danh gia hien tai cua nguoi dung 
+                
+
+
+
+            } else {
+                console.error("No product data found in localStorage.");
+            }
+
+            //console.log(productDetail.user_list);
+            userList = productDetail.user_list;
+            const userContainer = document.querySelector(".tm-gallery"); // Adjust selector as needed
+            userContainer.innerHTML = ""; // Clear existing content
+            console.log(userList)
+            for (const item of userList) {
+                const userItem = document.createElement("div");
+                userItem.classList.add("col-xl-3", "col-lg-4", "col-md-6", "col-sm-6", "col-12", "mb-5");
+
+                const userInfoContainer = document.createElement("span");
+                userInfoContainer.classList.add("tm-user-info");
+            
+                const userIcon = document.createElement("span");
+                userIcon.classList.add("tm-user-icon");
+                userIcon.innerHTML = `<i class="fas fa-user-circle" style="font-size: 50px;"></i>`;
+            
+                const userName = document.createElement("h2");
+                userName.classList.add("tm-text-primary");
+                userName.textContent = item.user_full_name;
+            
+                // Thêm icon và tên vào container
+                userInfoContainer.appendChild(userIcon);
+                userInfoContainer.appendChild(userName);
+            
+                // Thêm container vào userItem
+                userItem.appendChild(userInfoContainer);
+
+                // avatar + full namw
+               // userItem.append(userIcon);
+
+                const userRatingFigure = document.createElement("span");
+                userRatingFigure.classList.add("tm-user-rating");
+
+
+                console.log(item.rating)
+                const userRating = document.createElement("span");
+                userRating.classList.add("tm-user-rating-number");
+                userRating.textContent = item.rating.toFixed(1);
+
+                userRatingFigure.appendChild(userRating);
+
+                //star
+                const number_yellow_start = Math.floor(item.rating);  // Lấy phần nguyên của rating
+                const number_white_start = 5 - number_yellow_start; // Lấy phần dư của rating
+                for (let i = 0; i < number_yellow_start; i++) { // Tăng i sau mỗi lần lặp
+                    const starImage = document.createElement("img");
+                    starImage.src = "/static/img/yellow_star.png"; 
+                    starImage.alt = "Image"; 
+                    starImage.classList.add("img-fluid", "tm-user-rating-star");
+                    userRatingFigure.appendChild(starImage);
+                }
+                for (let i = 0; i < number_white_start; i++) { // Tăng i sau mỗi lần lặp
+                    const starImage = document.createElement("img");
+                    starImage.src = "/static/img/white_star.png"; 
+                    starImage.alt = "Image"; 
+                    starImage.classList.add("img-fluid", "tm-user-rating-star");
+                    userRatingFigure.appendChild(starImage);
+                }
+
+                //rating
+                userItem.appendChild(userRatingFigure);
+
+
+                userContainer.appendChild(userItem);
+
+            } 
+
+
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+            const userData = JSON.parse(localStorage.getItem("user_data"));
+    
+            if (userData && userData.array_items) {
+                //initializePagination(userData.array_items);
+                document.getElementById("welcome-message").textContent = `Welcome, ${userData.full_name}`;
+                //window.location.href = "/";
+
+            } else {
+                document.getElementById("error_msg").textContent = "No data available.";
+            }
+        });
+        
+    </script>
+    <script>
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const userData = JSON.parse(localStorage.getItem("user_data"));
+            const userId = parseInt(userData.user_id, 10);
+           
+
+
+            // lay item_id 
+            const productDetail = JSON.parse(localStorage.getItem("product_detail"));
+            const itemId = parseInt(productDetail.pro_id, 10);
+           
+
+            const toRateStar = document.querySelectorAll(".to-rate");
+            console.log("toRateStar", toRateStar)
+
+            const ratingInput = document.getElementById('ratingInput');  // Trường input hidden lưu rating
+
+
+        
+          
+
+            toRateStar.forEach(function(star, index) {
+                star.addEventListener("click", function () {
+                  const currentRating = index + 1;  // Tính toán rating dựa trên vị trí sao người dùng click
+          
+                  console.log("currentRating", currentRating);  // In giá trị rating ra console
+          
+                  // Cập nhật hình ảnh sao cho phù hợp
+                  for (let j = 0; j < currentRating; j++) {
+                    toRateStar[j].src = "/static/img/yellow_star.png";  // Đổi sao sang màu vàng
+                  }
+          
+                  for (let j = currentRating; j < 5; j++) {
+                    toRateStar[j].src = "/static/img/white_star.png";  // Đổi sao còn lại sang màu trắng
+                  }
+          
+                  // Cập nhật giá trị rating vào input hidden
+                  ratingInput.value = currentRating;
+                  console.log(ratingInput)
+                });
+              });
+
+            
+    
+            document.getElementById("rating-form").addEventListener("click", async function () {
+                    //const finalRate = parseInt(i+1)
+                    console.log("parseInt(i+1)", ratingInput.value)
+                    console.log("user_id",userId)
+                    console.log("item_id",itemId)
+
+                    try {
+                        const response = await fetch("http://127.0.0.1:8000/detail", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/x-www-form-urlencoded",
+                            },
+                            body: new URLSearchParams({
+                                user_id: userId,
+                                item_id: itemId,
+                                rating: ratingInput.value,
+                            }),
+                        });
+                
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            // document.getElementById("error-message").textContent = errorData.detail;
+                            alert("Error: " + errorData.detail) 
+                    
+                        }
+    
+                        const message = await response.json();
+                        alert(message.detail);
+                        
+
+                        } 
+                    catch (error) {
+                        console.error("Đã xảy ra lỗi:", error);
+                        } 
+
+
+                    })
+            
+                })
+    </script>
+
+    <script src="/static/js/search.js"></script>
+    <script src="/static/js/message_welcome.js"></script>
+
+</body>
+</html>

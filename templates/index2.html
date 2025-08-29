@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/static/templatemo-style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center">Product List</h1>
+        <div class="row">
+            <!-- Example product list -->
+            <div class="col-md-3">
+                <img src="/static/img/img-02.jpg" alt="Product 1" class="img-fluid clickable" data-id="1">
+                <p>Product 1</p>
+            </div>
+            <div class="col-md-3">
+                <img src="/static/img/img-02.jpg" alt="Product 2" class="img-fluid clickable" data-id="2">
+                <p>Product 2</p>
+            </div>
+            <div class="col-md-3">
+                <img src="/static/img/img-02.jpg" alt="Product 3" class="img-fluid clickable" data-id="3">
+                <p>Product 3</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product detail section -->
+    <div class="container mt-5">
+        <h2 id="product-name" class="text-primary"></h2>
+        <img id="product-image" class="img-fluid mb-3" style="max-width: 200px;">
+        <p><strong>Price:</strong> <span id="product-price"></span></p>
+        <p><strong>Rating:</strong> <span id="product-rating"></span></p>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            // Handle click event on product images
+            $(".clickable").on("click", function () {
+                const productId = $(this).data("id");
+
+                // Call the API to fetch product details
+                $.ajax({
+                    url: "/detail",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({ product_id: 1 }),
+                    success: function (response) {
+                        // Update product details
+                        $("#product-name").text(response.name);
+                        $("#product-image").attr("src", response.image);
+                        $("#product-price").text(response.price);
+                        $("#product-rating").text(response.rating);
+                    },
+                    error: function (xhr) {
+                        alert("Failed to fetch product details. Please try again.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

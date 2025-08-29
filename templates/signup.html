@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUFITS RECOMMENDATION SYSTEM</title>
+  <link rel="stylesheet" href="../static/style.css" />
+  <!-- Font Awesome CDN link for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <div class="title"><span>Sign up</span></div>
+    <form action="/signup" method="post" id="signup-form">
+      <div class="row">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Full name" id="fullname" required />
+      </div>
+      <div class="row">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Username" id="username" required />
+      </div>
+      <div class="row">
+        <i class="fas fa-lock"></i>
+        <input type="text" placeholder="Password" id="password" required />
+      </div>
+      <div class="row">
+        <i class="fas fa-lock"></i>
+        <input type="text" placeholder="Confirm Password" id="password-confirm" required />
+      </div>
+
+      <div class="row button">
+        <input type="submit" value="Signup"/>
+      </div>
+      <div class="signup-link">Have a account ? <a href="#" id="login-link"> Login </a></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById("login-link").addEventListener("click", async function (event) {
+      event.preventDefault(); // Ngăn chặn hành vi mặc định của link
+  
+      try {
+        // Gửi yêu cầu tới API /signup
+        const response = await fetch("http://127.0.0.1:8000/login", {
+          method: "GET",
+          headers: {
+            "Content-Type": "text/html",
+          },
+        });
+  
+        if (!response.ok) {
+          alert("Failed to load the login page.");
+          return;
+        }
+        window.location.href = "/login";
+      } catch (error) {
+        console.error("Error loading login page:", error);
+      }
+    });
+  </script>
+  <script>
+    document.getElementById("signup-form").addEventListener("submit", async function (event) {
+      event.preventDefault(); 
+
+      const fullname = document.getElementById("fullname").value;
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const passwordConfirm = document.getElementById("password-confirm").value;
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            username : username,
+            password :password,
+            password_confirmation : passwordConfirm,
+            fullname : fullname,
+          }),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          alert("Error: " + errorData.detail);
+          return;
+          }
+
+        alert("Signup successful!");
+        window.location.href = "/login";
+        }
+      catch (error) {
+        console.error("Error signing up:", error);
+        }
+    });
+
+  </script>
+  
+</body>
+</html>

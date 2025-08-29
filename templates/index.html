@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfits Recommendation System</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/static/templatemo-style.css">
+<!--
+    
+TemplateMo 556 Catalog-Z
+
+https://templatemo.com/tm-556-catalog-z
+
+-->
+</head>
+<body>
+    <!-- Page Loader -->
+    <div id="loader-wrapper">
+        <div id="loader"></div>
+
+        <div class="loader-section section-left"></div>
+        <div class="loader-section section-right"></div>
+
+    </div>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-film mr-2"></i>
+                <span id="welcome-message"></span>
+                <!-- THI HIEN LEN LUON "HELLO + TEN THAT CUA NGUOI DUNG  -->
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-2" href="#" id="login-link">Log out</a>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tm-hero d-flex justify-content-center align-items-center" data-parallax="scroll" data-image-src="/static/img/hero.jpg">
+        <form class="d-flex tm-search-form" id="search-form">
+            <input class="form-control tm-search-input" type="search" placeholder="Search" aria-label="Search" id="input-search">
+            <button class="btn btn-outline-success tm-search-btn" type="submit" id="button-search">
+                <i class="fas fa-search"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="container-fluid tm-container-content tm-mt-60">
+        <div class="row mb-4">
+            <h2 class="col-6 tm-text-primary">
+                Our best recommendation for you here!
+            </h2>
+            <div class="col-6 d-flex justify-content-end align-items-center">
+                <form action="" class="tm-text-primary">
+                    <!-- Page <input type="text" value="1" size="1" class="tm-input-paging tm-text-primary"> of 4 -->
+                </form>
+            </div>
+        </div>
+        <div class="row tm-mb-90 tm-gallery">
+        	<!-- <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12 mb-5">
+                <figure class="effect-ming tm-video-item">
+                    <img src="https://images.pexels.com/photos/28948420/pexels-photo-28948420/free-photo-of-nha-th-gothic-ph-n-chi-u-trong-vung-n-c-tren-da-cu-i.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Image" class="img-fluid">                   
+                </figure>
+            </div>           -->
+        </div> <!-- row -->
+        <div class="row tm-mb-90">
+            <div class="col-12 d-flex justify-content-between align-items-center tm-paging-col">
+                <a href="javascript:void(0);" class="btn btn-primary tm-btn-prev mb-2 disabled">Previous</a>
+                <div class="tm-paging d-flex">
+                    <a href="javascript:void(0);" class="active tm-paging-link">1</a>
+                    <a href="javascript:void(0);" class="tm-paging-link">2</a>
+                    <a href="javascript:void(0);" class="tm-paging-link">3</a>
+                    <a href="javascript:void(0);" class="tm-paging-link">4</a>
+                </div>
+                <a href="javascript:void(0);" class="btn btn-primary tm-btn-next">Next Page</a>
+            </div>            
+        </div>
+    </div> <!-- container-fluid, tm-container-content -->
+
+    <footer class="tm-bg-gray pt-5 pb-3 tm-text-gray tm-footer">
+        <div class="container-fluid tm-container-small">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
+                    <h3 class="tm-text-primary mb-4 tm-footer-title">Our Links</h3>
+                    <ul class="tm-footer-links pl-0">
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Our Company</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6 col-12 px-5 mb-5">
+                    <ul class="tm-social-links d-flex justify-content-end pl-0 mb-5">
+                        <li class="mb-2"><a href="https://facebook.com"><i class="fab fa-facebook"></i></a></li>
+                        <li class="mb-2"><a href="https://twitter.com"><i class="fab fa-twitter"></i></a></li>
+                        <li class="mb-2"><a href="https://instagram.com"><i class="fab fa-instagram"></i></a></li>
+                        <li class="mb-2"><a href="https://pinterest.com"><i class="fab fa-pinterest"></i></a></li>
+                    </ul>
+                    <a href="#" class="tm-text-gray text-right d-block mb-2">Terms of Use</a>
+                    <a href="#" class="tm-text-gray text-right d-block">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div>
+            <p id="error_msg" style="color: red;"></p>
+        </div>
+    </footer>
+    
+    <script src="/static/js/plugins.js"></script>
+    <script>
+        $(window).on("load", function() {
+            $('body').addClass('loaded');
+        });
+    </script>
+    <script>
+    
+       function displayRecommendations(data) {
+           const recommendationsContainer = document.querySelector(".tm-gallery"); // Adjust selector as needed
+            recommendationsContainer.innerHTML = ""; // Clear existing content
+            const userId = parseInt(data.user_id, 10);
+
+                //window.location.href = "/rating";
+            for (const item of data.array_items) {
+              // Create HTML elements for each recommendation
+              const itemElement = document.createElement("div");
+              itemElement.classList.add("col-xl-3", "col-lg-4", "col-md-6", "col-sm-6", "col-12", "mb-5");
+                
+                // Create the figure element
+              const figureElement = document.createElement("figure");
+              figureElement.classList.add("effect-ming", "tm-video-item");
+
+              // Example content (modify based on your data structure)
+              const itemImage = document.createElement("img");
+              itemImage.src = item.pro_image; // Assuming "pro_image" is the image URL property
+              itemImage.alt = "Image";
+
+
+              //console.log(item.item_id);
+
+              itemImage.classList.add("img-fluid");// Assuming "pro_image" is the image URL property
+          
+              figureElement.appendChild(itemImage); // Add image to figure
+              
+              figureElement.addEventListener("click", async function () {
+                // Gọi API để lấy chi tiết sản phẩm
+               //console.log("item_id ",item.item_id);
+               const productId = parseInt(item.item_id, 10);
+               //const productId = parseInt(1);
+
+
+              // console.log("productId",productId);  // Đảm bảo là số nguyên
+
+
+                
+               try {
+                const response = await fetch("http://127.0.0.1:8000", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: new URLSearchParams({
+                        item_id: productId,
+                        user_id: userId,
+
+                    }),
+                });
+        
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    // document.getElementById("error-message").textContent = errorData.detail;
+                    alert("Error: " + errorData.detail) 
+                    return;
+                }
+
+                const productDetail = await response.json();
+                //console.log("Product data:", productDetail);
+
+                const temp = JSON.parse(localStorage.getItem("product-detail"))
+                if (temp) {
+                localStorage.removeItem("product-detail")
+                }
+
+                localStorage.setItem("product-detail", JSON.stringify(productDetail));
+
+        
+                // Chuyển hướng đến trang detail
+                window.location.href = "/detail";
+                } catch (error) {
+                console.error("Đã xảy ra lỗi:", error);
+                } 
+            });
+
+
+              const figcaption = document.createElement("figcaption");
+              figcaption.classList.add("d-flex", "align-items-center", "justify-content-center");
+
+              const title = document.createElement("h2");
+              title.textContent = "View more";
+              figcaption.appendChild(title);
+
+              figureElement.appendChild(figcaption); // Add figcaption to figure
+              itemElement.appendChild(figureElement); // Add figure to item container
+
+              //itemElement.appendChild(itemImage);
+              // ... Add other elements like title, description, etc.
+
+              const ratingContainer = document.createElement("div");
+              ratingContainer.classList.add("rating-container");
+
+              //console.log(item.pro_rating);
+
+              const ratingText = document.createElement("span");
+
+              //console.log(item.pro_love_level)
+              //console.log(item.pro_love_level)
+              if (item.pro_love_level != 0) {
+                    ratingText.textContent = `Level of suitability: ${item.pro_love_level.toFixed(2)}`;
+                    ratingText.classList.add("rating-text");
+                }
+              else {
+                    ratingText.textContent = "We neeed your assessment";
+                    ratingText.classList.add("rating-text");
+                }
+
+              //const starImage = document.createElement("img");
+              //starImage.src = "/static/img/yellow_star.png"; // Thay bằng đường dẫn ảnh ngôi sao vàng
+              //starImage.alt = "Star"; // Thêm mô tả ảnh
+              //starImage.style.fontSize = "21px"; 
+              //starImage.classList.add("star-image");
+              const ratingBarContainer = document.createElement("div");
+              ratingBarContainer.style.width = "100%";
+              ratingBarContainer.style.height = "10px";
+              ratingBarContainer.style.backgroundColor = "#e0e0e0";
+              ratingBarContainer.style.borderRadius = "5px";
+              ratingBarContainer.style.overflow = "hidden";
+              ratingBarContainer.style.marginTop = "5px";
+
+
+
+              const ratingBar = document.createElement("div");
+              ratingBar.style.width = `${(item.pro_love_level / 5) * 100}%`; // Tỷ lệ theo rating (1-5)
+              ratingBar.style.height = "100%";
+              ratingBar.style.backgroundColor = "#ffc107"; // Màu vàng giống ngôi sao
+              ratingBar.style.borderRadius = "5px";
+
+              ratingBarContainer.appendChild(ratingBar);
+
+
+              ratingContainer.appendChild(ratingText);
+              ratingContainer.appendChild(ratingBarContainer);
+            
+              itemElement.appendChild(ratingContainer);
+
+              
+              recommendationsContainer.appendChild(itemElement);
+            }
+          }
+
+
+
+          document.addEventListener("DOMContentLoaded", async function () {
+            // ... existing code to get user data
+
+            const userData = JSON.parse(localStorage.getItem("user_data"));
+            console.log()
+
+            const Array_items = userData.array_items
+            //console.log(Array_items.length)
+            if (Array_items.length != 0) {
+                console.log(userData);
+            //console.log(Array_items);
+            //console.log(Array_items[0].pro_image);
+                document.getElementById("welcome-message").textContent =
+                `Welcome, ${userData.full_name}`;
+                //console.log(userData.user_id)
+                displayRecommendations(userData)
+
+            }
+            else {
+                alert("Please provide your rating for best recommendation!");
+            }
+            
+            
+          
+          });
+    </script>
+    <script>
+        let currentPage = 1; // Trang hiện tại
+        const itemsPerPage = 20; // Số lượng hình ảnh mỗi trang
+    
+        // Hàm hiển thị danh sách hình ảnh
+        function displayPage(data, page) {
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedItems = data.slice(startIndex, endIndex);
+            const userId = parseInt(data.user_id, 10);
+            //console.log(userId)
+
+    
+            const recommendationsContainer = document.querySelector(".tm-gallery");
+            recommendationsContainer.innerHTML = ""; // Xóa nội dung cũ
+    
+            paginatedItems.forEach(item => {
+                const itemElement = document.createElement("div");
+                itemElement.classList.add("col-xl-3", "col-lg-4", "col-md-6", "col-sm-6", "col-12", "mb-5");
+          
+              // Example content (modify based on your data structure)
+              //  const itemImage = document.createElement("img");
+              //  console.log(item.pro_image)
+              //  itemImage.src = item.pro_image; // Assuming "pro_image" is the image URL property
+          
+              //  itemElement.appendChild(itemImage);
+              // ... Add other elements like title, description, etc.
+
+                const figureElement = document.createElement("figure");
+                figureElement.classList.add("effect-ming", "tm-video-item");
+
+              // Example content (modify based on your data structure)
+                const itemImage = document.createElement("img");
+                itemImage.src = item.pro_image; // Assuming "pro_image" is the image URL property
+                itemImage.alt = "Image";
+                itemImage.classList.add("img-fluid");// Assuming "pro_image" is the image URL property
+          
+                figureElement.appendChild(itemImage); // Add image to figure
+
+                
+              
+                figureElement.addEventListener("click", async function () {
+                    // Gọi API để lấy chi tiết sản phẩm
+                   //console.log(item.item_id);
+                   const productId = parseInt(item.item_id, 10);
+                   //const productId = parseInt(1);
+
+                   //console.log(productId);  // Đảm bảo là số nguyên
+                   
+                   const userData1 = JSON.parse(localStorage.getItem("user_data"));
+
+                   const userId = parseInt(userData1.user_id, 10);
+                    
+
+                   //console.log(userId);
+                    
+                   try {
+                    const response = await fetch("http://127.0.0.1:8000", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                        },
+                        body: new URLSearchParams({
+                            item_id: productId,
+                            user_id: userId,
+                        }),
+                    });
+            
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        // document.getElementById("error-message").textContent = errorData.detail;
+                        alert("Error: " + errorData.detail) 
+                        return;
+                    }
+
+                    const productDetail = await response.json();
+                    //console.log("Product data:", productDetail);
+
+                    localStorage.setItem("product_detail", JSON.stringify(productDetail));
+            
+                    // Chuyển hướng đến trang detail
+                    window.location.href = "/detail";
+                    } catch (error) {
+                    console.error("Đã xảy ra lỗi:", error);
+                    } 
+                });
+
+                const figcaption = document.createElement("figcaption");
+                figcaption.classList.add("d-flex", "align-items-center", "justify-content-center");
+
+                
+                const title = document.createElement("h2");
+                title.textContent = "View more";
+                figcaption.appendChild(title);
+                
+
+                figureElement.appendChild(figcaption); // Add figcaption to figure
+                itemElement.appendChild(figureElement); // Add figure to item container
+
+
+                const ratingContainer = document.createElement("div");
+                ratingContainer.classList.add("rating-container");
+
+                //console.log(item.pro_rating);
+
+                const ratingText = document.createElement("span");
+
+                //console.log(item.pro_love_level)
+                //console.log(item.pro_love_level)
+                if (item.pro_love_level != 0) {
+                    ratingText.textContent = `Level of suitability: ${item.pro_love_level.toFixed(2)}`;
+                    ratingText.classList.add("rating-text");
+                }
+                else {
+                    ratingText.textContent = "We neeed your assessment";
+                    ratingText.classList.add("rating-text");
+                }
+
+                //const starImage = document.createElement("img");
+                //starImage.src = "/static/img/yellow_star.png"; // Thay bằng đường dẫn ảnh ngôi sao vàng
+                //starImage.alt = "Star"; // Thêm mô tả ảnh
+                //starImage.style.fontSize = "21px"; 
+                //starImage.classList.add("star-image");
+                // Tạo container cho thanh xếp hạng
+                const ratingBarContainer = document.createElement("div");
+                ratingBarContainer.style.width = "100%";
+                ratingBarContainer.style.height = "10px";
+                ratingBarContainer.style.backgroundColor = "#e0e0e0";
+                ratingBarContainer.style.borderRadius = "5px";
+                ratingBarContainer.style.overflow = "hidden";
+                ratingBarContainer.style.marginTop = "5px";
+
+                // Tạo thanh hiển thị xếp hạng
+                const ratingBar = document.createElement("div");
+                ratingBar.style.width = `${(item.pro_love_level / 5) * 100}%`; // Tỷ lệ theo rating (1-5)
+                ratingBar.style.height = "100%";
+                ratingBar.style.backgroundColor = "#ffc107"; // Màu vàng giống ngôi sao
+                ratingBar.style.borderRadius = "5px";
+
+                // Gắn thanh xếp hạng vào container
+                ratingBarContainer.appendChild(ratingBar);
+
+                
+                //ratingContainer.appendChild(starImage);
+                
+                ratingContainer.appendChild(ratingText);
+                ratingContainer.appendChild(ratingBarContainer);
+            
+                itemElement.appendChild(ratingContainer);
+          
+                recommendationsContainer.appendChild(itemElement);
+            });
+        }
+    
+        // Hàm cập nhật nút phân trang
+        function updatePaginationControls(data, totalPages) {
+            const prevBtn = document.querySelector(".tm-btn-prev");
+            const nextBtn = document.querySelector(".tm-btn-next");
+            const pageLinks = document.querySelectorAll(".tm-paging-link");
+    
+            // Cập nhật trạng thái nút Previous
+            prevBtn.classList.toggle("disabled", currentPage === 1);
+    
+            // Cập nhật trạng thái nút Next
+            nextBtn.classList.toggle("disabled", currentPage === totalPages);
+    
+            // Cập nhật trạng thái active của các liên kết trang
+            pageLinks.forEach((link, index) => {
+                link.classList.toggle("active", index + 1 === currentPage);
+            });
+        }
+    
+        // Hàm xử lý sự kiện nút Previous
+        function goToPreviousPage(data, totalPages) {
+            if (currentPage > 1) {
+                currentPage--;
+                displayPage(data, currentPage);
+                updatePaginationControls(data, totalPages);
+            }
+        }
+    
+        // Hàm xử lý sự kiện nút Next
+        function goToNextPage(data, totalPages) {
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayPage(data, currentPage);
+                updatePaginationControls(data, totalPages);
+            }
+        }
+    
+        // Hàm khởi tạo phân trang
+        function initializePagination(data) {
+            const totalPages = Math.ceil(data.length / itemsPerPage);
+            const paginationLinks = document.querySelector(".tm-paging");
+    
+            // Xóa các liên kết phân trang cũ
+            paginationLinks.innerHTML = "";
+    
+            // Tạo liên kết cho từng trang
+            for (let i = 1; i <= totalPages; i++) {
+                const link = document.createElement("a");
+                link.href = "javascript:void(0);";
+                link.textContent = i;
+                link.classList.add("tm-paging-link");
+                if (i === currentPage) link.classList.add("active");
+    
+                link.addEventListener("click", () => {
+                    currentPage = i;
+                    displayPage(data, currentPage);
+                    updatePaginationControls(data, totalPages);
+                });
+    
+                paginationLinks.appendChild(link);
+            }
+    
+            // Gán sự kiện cho nút Previous và Next
+            document.querySelector(".tm-btn-prev").addEventListener("click", () => goToPreviousPage(data, totalPages));
+            document.querySelector(".tm-btn-next").addEventListener("click", () => goToNextPage(data, totalPages));
+    
+            // Hiển thị trang đầu tiên
+            displayPage(data, currentPage);
+            updatePaginationControls(data, totalPages);
+        }
+    
+        // Hàm chạy khi DOMContentLoaded
+        document.addEventListener("DOMContentLoaded", function () {
+            const userData = JSON.parse(localStorage.getItem("user_data"));
+    
+            if (userData && userData.array_items) {
+                initializePagination(userData.array_items);
+                document.getElementById("welcome-message").textContent = `Welcome, ${userData.full_name}`;
+                //window.location.href = "/";
+            } else {
+                document.getElementById("error_msg").textContent = "No data available.";
+            }
+        });
+    </script>
+    <script>
+        document.getElementById("login-link").addEventListener("click", async function (event) {
+          event.preventDefault(); // Ngăn chặn hành vi mặc định của link
+      
+          try {
+            // Gửi yêu cầu tới API /signup
+            const response = await fetch("http://127.0.0.1:8000/login", {
+              method: "GET",
+              headers: {
+                "Content-Type": "text/html",
+              },
+            });
+      
+            if (!response.ok) {
+              alert("Failed to load the login page.");
+              return;
+            }
+            
+            //localStorage.removeItem("user_data")
+            window.location.href = "/login";
+          } catch (error) {
+            console.error("Error loading login page:", error);
+          }
+        });
+      </script>
+    
+      <script src="/static/js/search.js"></script>
+      <!-- <script src="/static/js/displaysearchresult.js"></script> -->
+
+
+</body>
+</html>
